@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OG Bluetooth Era</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    background:#120b08;
+    color:#f5eee3;
+    font-family:Inter,Arial,sans-serif;
+}
+
+/* BACKGROUND */
+.scene{
+    position:fixed;
+    inset:0;
+    background-image:
+        linear-gradient(
+            rgba(18,10,7,.38),
+            rgba(18,10,7,.50)
+        ),
+        url("bg.png");
+    background-size:cover;
+    background-position:center;
+    z-index:0;
+    transform:scale(1.03);
+    animation:slowZoom 18s ease-in-out infinite alternate;
+}
+
+@keyframes slowZoom{
+    from{transform:scale(1.03);}
+    to{transform:scale(1.08);}
+}
+
+/* cinematic dark overlay */
+.scene::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+        radial-gradient(
+            circle at 50% 48%,
+            transparent 15%,
+            rgba(10,5,3,.15) 55%,
+            rgba(8,4,2,.65) 100%
+        );
+}
+
+/* FILM GRAIN */
+.grain{
+    position:fixed;
+    inset:-50%;
+    z-index:20;
+    pointer-events:none;
+    opacity:.055;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E");
+    animation:grain .25s steps(2) infinite;
+}
+
+@keyframes grain{
+    0%{transform:translate(0,0)}
+    25%{transform:translate(2%,-2%)}
+    50%{transform:translate(-2%,2%)}
+    75%{transform:translate(2%,2%)}
+    100%{transform:translate(-2%,-2%)}
+}
+
+/* TOP LEFT */
+.brand{
+    position:fixed;
+    top:34px;
+    left:38px;
+    z-index:10;
+    display:flex;
+    align-items:center;
+    gap:13px;
+}
+
+.bt-icon{
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    background:#ffb52b;
+    color:#15100c;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:22px;
+    font-weight:900;
+    box-shadow:0 0 30px rgba(255,181,43,.25);
+}
+
+.brand-text strong{
+    display:block;
+    font-size:15px;
+    letter-spacing:.5px;
+}
+
+.brand-text span{
+    display:block;
+    margin-top:5px;
+    font-family:"Space Mono",monospace;
+    font-size:8px;
+    letter-spacing:3px;
+    opacity:.55;
+}
+
+/* TOP RIGHT */
+.status{
+    position:fixed;
+    top:34px;
+    right:40px;
+    z-index:10;
+    text-align:right;
+}
+
+.clock{
+    font-family:"Space Mono",monospace;
+    font-size:23px;
+    font-weight:700;
+}
+
+.devices{
+    margin-top:7px;
+    font-family:"Space Mono",monospace;
+    font-size:9px;
+    letter-spacing:3px;
+    opacity:.65;
+}
+
+.dot{
+    display:inline-block;
+    width:7px;
+    height:7px;
+    background:#ffad32;
+    border-radius:50%;
+    margin-right:7px;
+    box-shadow:0 0 12px #ffad32;
+}
+
+/* HERO */
+.hero{
+    position:fixed;
+    inset:0;
+    z-index:3;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding-bottom:80px;
+    pointer-events:none;
+}
+
+.kicker{
+    font-family:"Space Mono",monospace;
+    font-size:10px;
+    letter-spacing:6px;
+    opacity:.7;
+    margin-bottom:20px;
+}
+
+.title{
+    text-align:center;
+    line-height:.78;
+    letter-spacing:-7px;
+    position:relative;
+}
+
+.title .og{
+    display:block;
+    font-size:92px;
+    font-weight:900;
+    color:#f7f0e5;
+    text-shadow:0 8px 30px rgba(0,0,0,.45);
+}
+
+.title .bluetooth{
+    display:block;
+    font-size:105px;
+    font-weight:900;
+    color:transparent;
+    -webkit-text-stroke:2px #ff9d38;
+    text-shadow:0 0 30px rgba(255,157,56,.15);
+}
+
+.title .era{
+    display:block;
+    font-size:91px;
+    font-weight:900;
+    color:#f7f0e5;
+    margin-top:8px;
+}
+
+.subtitle{
+    margin-top:28px;
+    font-family:"Space Mono",monospace;
+    font-size:10px;
+    letter-spacing:6px;
+    opacity:.65;
+}
+
+/* PHONE */
+.phone{
+    position:absolute;
+    left:50%;
+    top:51%;
+    width:185px;
+    height:355px;
+    transform:translate(-50%,-50%);
+    z-index:4;
+    animation:floatPhone 4s ease-in-out infinite;
+    filter:drop-shadow(0 30px 35px rgba(0,0,0,.65));
+}
+
+@keyframes floatPhone{
+    0%,100%{
+        transform:translate(-50%,-50%) rotate(-1deg);
+    }
+    50%{
+        transform:translate(-50%,-54%) rotate(1deg);
+    }
+}
+
+.phone-body{
+    width:100%;
+    height:100%;
+    border-radius:27px 27px 32px 32px;
+    background:linear-gradient(145deg,#514d48,#272522 65%,#181714);
+    border:2px solid rgba(255,255,255,.25);
+    box-shadow:
+        inset 4px 4px 10px rgba(255,255,255,.12),
+        inset -8px -8px 15px rgba(0,0,0,.7);
+    padding:20px 16px;
+}
+
+.speaker{
+    width:42px;
+    height:5px;
+    border-radius:10px;
+    background:#111;
+    margin:0 auto 15px;
+}
+
+.screen{
+    height:116px;
+    border-radius:9px;
+    background:
+        radial-gradient(circle at 50% 40%,#15564f,#092c29 70%);
+    border:5px solid #151513;
+    box-shadow:inset 0 0 25px rgba(0,255,190,.12);
+    padding:12px;
+    font-family:"Space Mono",monospace;
+    color:#b7e9bd;
+    font-size:7px;
+    letter-spacing:1px;
+}
+
+.screen-top{
+    display:flex;
+    justify-content:space-between;
+    opacity:.65;
+}
+
+.now{
+    margin-top:20px;
+    font-size:9px;
+    line-height:1.5;
+}
+#phoneMessage{
+    min-height:42px;
+    transition:opacity .25s ease, transform .25s ease;
+}
+
+#phoneMessage.flash-out{
+    opacity:0;
+    transform:translateY(5px);
+}
+
+#phoneMessage.flash-in{
+    opacity:1;
+    transform:translateY(0);
+}
+.equalizer{
+    display:flex;
+    align-items:end;
+    height:20px;
+    gap:3px;
+    margin-top:9px;
+}
+
+.equalizer i{
+    width:4px;
+    background:#9ee5b0;
+    animation:eq .7s ease-in-out infinite alternate;
+}
+
+.equalizer i:nth-child(1){height:7px}
+.equalizer i:nth-child(2){height:14px;animation-delay:.15s}
+.equalizer i:nth-child(3){height:19px;animation-delay:.3s}
+.equalizer i:nth-child(4){height:11px;animation-delay:.1s}
+.equalizer i:nth-child(5){height:16px;animation-delay:.25s}
+
+@keyframes eq{
+    to{height:4px}
+}
+
+.keypad{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:6px;
+    margin-top:16px;
+}
+
+.key{
+    height:28px;
+    border-radius:7px;
+    border:1px solid rgba(255,255,255,.12);
+    background:linear-gradient(#77736d,#403e39);
+    color:#eee;
+    font-size:8px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:inset 0 2px 2px rgba(255,255,255,.1);
+}
+
+/* WIRED EARPHONE */
+.earphone{
+    position:absolute;
+    z-index:5;
+    left:calc(50% + 105px);
+    top:48%;
+    width:130px;
+    height:130px;
+    pointer-events:none;
+}
+
+.cable{
+    position:absolute;
+    width:105px;
+    height:105px;
+    border:2px solid rgba(210,210,205,.8);
+    border-left-color:transparent;
+    border-bottom-color:transparent;
+    border-radius:50%;
+    transform:rotate(35deg);
+}
+
+.bud{
+    position:absolute;
+    width:14px;
+    height:18px;
+    background:#ddd;
+    border-radius:7px 7px 10px 10px;
+    box-shadow:0 3px 8px #000;
+}
+
+.bud.one{
+    right:8px;
+    top:12px;
+    transform:rotate(20deg);
+}
+
+.bud.two{
+    right:35px;
+    top:4px;
+    transform:rotate(-15deg);
+}
+
+/* FLOATING LABELS */
+.label{
+    position:absolute;
+    z-index:6;
+    padding:9px 13px;
+    border:1px solid rgba(255,180,100,.25);
+    background:rgba(18,10,7,.45);
+    backdrop-filter:blur(8px);
+    font-family:"Space Mono",monospace;
+    font-size:8px;
+    letter-spacing:2px;
+    color:#e7c7a7;
+}
+
+.memory{
+    left:8%;
+    top:45%;
+}
+
+.device{
+    right:8%;
+    top:43%;
+}
+
+.incoming{
+    right:12%;
+    top:70%;
+}
+
+.connected{
+    left:50%;
+    top:64%;
+    transform:translateX(-50%);
+    border-radius:20px;
+    color:#f4dfc6;
+}
+
+/* MUSIC PLAYER */
+.player{
+    position:fixed;
+    z-index:12;
+    left:50%;
+    bottom:45px;
+    transform:translateX(-50%);
+    width:min(760px,72vw);
+    min-height:105px;
+    border-radius:60px;
+    background:rgba(25,14,9,.78);
+    border:1px solid rgba(255,184,106,.35);
+    backdrop-filter:blur(18px);
+    box-shadow:0 20px 60px rgba(0,0,0,.5);
+    display:flex;
+    align-items:center;
+    padding:15px 22px;
+    gap:18px;
+}
+
+.album{
+    width:65px;
+    height:65px;
+    border-radius:50%;
+    flex-shrink:0;
+    background:
+        radial-gradient(circle,#d5b995 0 13%,#553a28 14% 25%,#19130f 26% 100%);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border:2px solid #80654d;
+    animation:spin 8s linear infinite;
+}
+
+@keyframes spin{
+    to{transform:rotate(360deg)}
+}
+
+.song{
+    flex:1;
+    min-width:0;
+}
+
+.nowplaying{
+    font-family:"Space Mono",monospace;
+    font-size:8px;
+    letter-spacing:2px;
+    opacity:.5;
+    margin-bottom:6px;
+}
+
+.song-name{
+    font-size:15px;
+    font-weight:700;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+
+.progress-row{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-top:10px;
+}
+
+.time{
+    font-family:"Space Mono",monospace;
+    font-size:8px;
+    opacity:.55;
+}
+
+.progress{
+    height:4px;
+    flex:1;
+    appearance:none;
+    background:#5d4636;
+    border-radius:10px;
+}
+
+.progress::-webkit-slider-thumb{
+    appearance:none;
+    width:11px;
+    height:11px;
+    border-radius:50%;
+    background:#ffab52;
+}
+
+.controls{
+    display:flex;
+    align-items:center;
+    gap:14px;
+}
+
+.ctrl{
+    border:0;
+    background:none;
+    color:#eee;
+    cursor:pointer;
+    font-size:16px;
+}
+
+.play{
+    width:52px;
+    height:52px;
+    border-radius:50%;
+    background:#f5eee3;
+    color:#24150c;
+    font-size:20px;
+}
+
+.volume{
+    width:80px;
+    accent-color:#ffab52;
+}
+
+/* CONNECT BUTTON */
+.connect{
+    position:fixed;
+    z-index:14;
+    left:50%;
+    top:72%;
+    transform:translateX(-50%);
+    padding:11px 20px;
+    border-radius:30px;
+    border:1px solid rgba(255,180,100,.4);
+    background:rgba(35,19,12,.7);
+    color:#f4e6d6;
+    font-family:"Space Mono",monospace;
+    font-size:9px;
+    letter-spacing:2px;
+    cursor:pointer;
+    backdrop-filter:blur(10px);
+    transition:.3s;
+}
+
+.connect:hover{
+    background:#ff9f42;
+    color:#1a0e08;
+    transform:translateX(-50%) scale(1.05);
+}
+
+/* KEY HINT */
+.hints{
+    position:fixed;
+    right:38px;
+    bottom:35px;
+    z-index:10;
+    font-family:"Space Mono",monospace;
+    font-size:8px;
+    letter-spacing:2px;
+    opacity:.45;
+}
+
+/* MOBILE */
+@media(max-width:800px){
+
+    .brand{
+        top:20px;
+        left:20px;
+    }
+
+    .status{
+        top:20px;
+        right:20px;
+    }
+
+    .title .og{
+        font-size:60px;
+    }
+
+    .title .bluetooth{
+        font-size:62px;
+    }
+
+    .title .era{
+        font-size:58px;
+    }
+
+    .subtitle{
+        font-size:7px;
+        letter-spacing:3px;
+    }
+
+    .phone{
+        width:145px;
+        height:280px;
+        top:50%;
+    }
+
+    .screen{
+        height:90px;
+    }
+
+    .keypad{
+        margin-top:10px;
+        gap:4px;
+    }
+
+    .key{
+        height:21px;
+        font-size:6px;
+    }
+
+    .memory,
+    .device,
+    .incoming{
+        display:none;
+    }
+
+    .player{
+        width:94vw;
+        bottom:15px;
+        padding:10px 13px;
+        border-radius:35px;
+    }
+
+    .album{
+        width:48px;
+        height:48px;
+    }
+
+    .song-name{
+        font-size:11px;
+    }
+
+    .volume{
+        display:none;
+    }
+
+    .controls{
+        gap:7px;
+    }
+
+    .play{
+        width:44px;
+        height:44px;
+    }
+
+    .connect{
+        top:70%;
+    }
+
+    .hints{
+        display:none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="scene"></div>
+<div class="grain"></div>
+
+<!-- BRAND -->
+<div class="brand">
+    <div class="bt-icon">ᛒ</div>
+    <div class="brand-text">
+        <strong>OG BLUETOOTH</strong>
+        <span>INDIA · 2004—2010</span>
+    </div>
+</div>
+
+<!-- STATUS -->
+<div class="status">
+    <div class="clock" id="clock">00:00</div>
+    <div class="devices">
+        <span class="dot"></span>
+        <span id="deviceCount">175</span> DEVICES NEARBY
+    </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+
+    <div class="kicker">BEFORE STREAMING WAS A THING</div>
+
+    <div class="title">
+        <span class="og">OG</span>
+        <span class="bluetooth">BLUETOOTH</span>
+        <span class="era">ERA</span>
+    </div>
+
+    <div class="subtitle">
+        ALL NIGHT · MEMORY CARD · NON-STOP
+    </div>
+
+</div>
+
+<!-- FLOATING PHONE -->
+<div class="phone">
+
+    <div class="phone-body">
+
+        <div class="speaker"></div>
+
+        <div class="screen">
+
+            <div class="screen-top">
+                <span>12:48 PM</span>
+                <span>▮▮ 100%</span>
+            </div>
+
+            <div class="now" id="phoneMessage">
+    BHAI SONG<br>
+    BHEJ NA... 📶
+</div>
+
+            <div class="equalizer">
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+            </div>
+
+        </div>
+
+        <div class="keypad">
+            <div class="key">1</div>
+            <div class="key">2 ABC</div>
+            <div class="key">3 DEF</div>
+            <div class="key">4 GHI</div>
+            <div class="key">5 JKL</div>
+            <div class="key">6 MNO</div>
+            <div class="key">7 PQRS</div>
+            <div class="key">8 TUV</div>
+            <div class="key">9 WXYZ</div>
+            <div class="key">*</div>
+            <div class="key">0</div>
+            <div class="key">#</div>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- EARPHONE -->
+<div class="earphone">
+    <div class="cable"></div>
+    <div class="bud one"></div>
+    <div class="bud two"></div>
+</div>
+
+<!-- FLOATING INFO -->
+<div class="label memory">2 GB / MEMORY CARD</div>
+<div class="label device">DEVICE FOUND ✓</div>
+<div class="label incoming">INCOMING FILE...</div>
+
+<!-- CONNECT -->
+<button class="connect" id="connectBtn">
+    ↔ CONNECT & SEND ↔
+</button>
+
+<!-- CONNECTED LABEL -->
+<div class="label connected" id="connected">
+    CONNECTING...
+</div>
+
+<!-- MUSIC PLAYER -->
+<div class="player">
+
+    <div class="album">BT</div>
+
+    <div class="song">
+
+        <div class="nowplaying">NOW PLAYING</div>
+
+        <div class="song-name" id="songName">
+            OG Bluetooth Era — Nostalgic Jukebox
+        </div>
+
+        <div class="progress-row">
+
+            <span class="time" id="currentTime">0:00</span>
+
+            <input
+                class="progress"
+                id="progress"
+                type="range"
+                min="0"
+                max="100"
+                value="0"
+            >
+
+            <span class="time" id="duration">0:00</span>
+
+        </div>
+
+    </div>
+
+    <div class="controls">
+
+        <button class="ctrl" id="prev">|◀</button>
+
+        <button class="ctrl play" id="play">▶</button>
+
+        <button class="ctrl" id="next">▶|</button>
+
+        <input
+            class="volume"
+            id="volume"
+            type="range"
+            min="0"
+            max="1"
+            step=".01"
+            value=".7"
+        >
+
+    </div>
+
+</div>
+
+<div class="hints">
+    SPACE PLAY · C CONNECT · ↑↓ VOLUME
+</div>
+
+<script>
+
+/* CLOCK */
+function updateClock(){
+
+    const now = new Date();
+
+    let h = now.getHours();
+    let m = now.getMinutes();
+    let s = now.getSeconds();
+
+    h = String(h).padStart(2,"0");
+    m = String(m).padStart(2,"0");
+    s = String(s).padStart(2,"0");
+
+    document.getElementById("clock").textContent =
+        `${h}:${m}`;
+
+}
+
+setInterval(updateClock,1000);
+updateClock();
+
+
+/* DEVICE ANIMATION */
+setInterval(()=>{
+
+    const el = document.getElementById("deviceCount");
+
+    let number = 160 + Math.floor(Math.random()*35);
+
+    el.textContent = number;
+
+},3000);
+
+
+/* CONNECT ANIMATION */
+const connectBtn = document.getElementById("connectBtn");
+const connected = document.getElementById("connected");
+
+connectBtn.addEventListener("click",()=>{
+
+    connected.textContent = "CONNECTING...";
+
+    connectBtn.textContent = "↔ SENDING... 82% ↔";
+
+    setTimeout(()=>{
+
+        connected.textContent = "✓ CONNECTED";
+
+        connectBtn.textContent = "↔ SEND COMPLETE ↔";
+
+        playConnectionTune();
+
+    },1600);
+
+});
+
+
+/* SIMPLE BLUETOOTH CONNECT SOUND */
+let audioCtx;
+
+function playConnectionTune(){
+
+    if(!audioCtx){
+        audioCtx = new (
+            window.AudioContext ||
+            window.webkitAudioContext
+        )();
+    }
+
+    const notes = [
+        [659,.12],
+        [784,.12],
+        [988,.16],
+        [784,.12],
+        [659,.22]
+    ];
+
+    let time = audioCtx.currentTime;
+
+    notes.forEach(([freq,duration])=>{
+
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+
+        osc.type = "square";
+        osc.frequency.value = freq;
+
+        gain.gain.setValueAtTime(.0001,time);
+        gain.gain.exponentialRampToValueAtTime(.12,time+.01);
+        gain.gain.exponentialRampToValueAtTime(.0001,time+duration);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.start(time);
+        osc.stop(time+duration);
+
+        time += duration+.04;
+
+    });
+
+}
+
+
+/* MUSIC PLAYER DEMO */
+
+let playing = false;
+let progress = 0;
+let timer;
+
+const playBtn = document.getElementById("play");
+const progressBar = document.getElementById("progress");
+const currentTime = document.getElementById("currentTime");
+
+function formatTime(seconds){
+
+    let m = Math.floor(seconds/60);
+    let s = Math.floor(seconds%60);
+
+    return `${m}:${String(s).padStart(2,"0")}`;
+
+}
+
+playBtn.addEventListener("click",()=>{
+
+    playing = !playing;
+
+    if(playing){
+
+        playBtn.textContent = "Ⅱ";
+
+        timer = setInterval(()=>{
+
+            progress += .25;
+
+            if(progress >= 100){
+                progress = 0;
+            }
+
+            progressBar.value = progress;
+
+            currentTime.textContent =
+                formatTime(progress * 2.2);
+
+        },250);
+
+    }else{
+
+        playBtn.textContent = "▶";
+
+        clearInterval(timer);
+
+    }
+
+});
+
+
+progressBar.addEventListener("input",()=>{
+
+    progress = Number(progressBar.value);
+
+    currentTime.textContent =
+        formatTime(progress * 2.2);
+
+});
+
+
+/* VOLUME */
+const volume = document.getElementById("volume");
+
+volume.addEventListener("input",()=>{
+
+    const value = Number(volume.value);
+
+    document.documentElement.style.setProperty(
+        "--volume",
+        value
+    );
+
+});
+
+
+/* KEYBOARD */
+document.addEventListener("keydown",(e)=>{
+
+    if(e.code === "Space"){
+
+        e.preventDefault();
+        playBtn.click();
+
+    }
+
+    if(e.key.toLowerCase() === "c"){
+
+        connectBtn.click();
+
+    }
+
+    if(e.key === "ArrowUp"){
+
+        volume.value =
+            Math.min(1,Number(volume.value)+.1);
+
+    }
+
+    if(e.key === "ArrowDown"){
+
+        volume.value =
+            Math.max(0,Number(volume.value)-.1);
+
+    }
+
+});
+const phoneMessage = document.getElementById("phoneMessage");
+
+const phoneMessages = [
+    "BHAI SONG<br>BHEJ NA... 📶",
+    "NET NAHI HAI<br>BLUETOOTH KAR 😭",
+    "WAIT KAR...<br>SENDING 37%",
+    "2 MIN RUK<br>GAANA AA RAHA HAI...",
+    "MEMORY CARD<br>FULL 💀",
+    "CONNECTED ✓<br>AB MUSIC BAJEGA",
+    "TERA PHONE<br>VISIBLE HAI? 👀",
+    "BHAI ACCEPT<br>KAR FILE 😂",
+    "SONG SENT ✓<br>GOOD OLD DAYS",
+    "EK GAANA<br>100 YAADEN ❤️",
+    "NO INTERNET.<br>NO PROBLEM.",
+    "2007 MODE<br>ACTIVATED 📱"
+];
+
+let phoneMessageIndex = 0;
+
+setInterval(() => {
+    phoneMessage.classList.add("flash-out");
+
+    setTimeout(() => {
+        phoneMessageIndex =
+            (phoneMessageIndex + 1) % phoneMessages.length;
+
+        phoneMessage.innerHTML =
+            phoneMessages[phoneMessageIndex];
+
+        phoneMessage.classList.remove("flash-out");
+        phoneMessage.classList.add("flash-in");
+    }, 350);
+
+}, 3000);
+</script>
+
+</body>
+</html>
